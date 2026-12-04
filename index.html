@@ -1,0 +1,689 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Competitor Mapping Tool</title>
+<style>
+:root{--navy:#10263d;--blue:#176b87;--teal:#18a598;--gold:#efb84b;--ink:#203449;--muted:#647789;--paper:#f3f7f8;--line:#dbe5e8}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial}.wrap{max-width:1200px;margin:auto;padding:30px 22px 60px}header{background:linear-gradient(120deg,#10263d,#176b87);color:white;border-radius:20px;padding:32px 36px;margin-bottom:22px}header p{max-width:780px;color:#d9e8ec;margin:9px 0 0}h1{font-size:34px;line-height:1.1;margin:0}h2{font-size:21px;margin:0 0 14px;color:var(--navy)}h3{font-size:16px;margin:0 0 8px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:700;color:#9fe3da}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:21px;box-shadow:0 5px 20px #13344b08;margin-bottom:18px}.full{grid-column:1/-1}.sub{font-size:13px;color:var(--muted);margin-top:-7px}.pill{display:inline-block;background:#e8f5f3;color:#126e66;padding:4px 9px;border-radius:30px;font-size:12px;font-weight:700;margin:0 5px 5px 0}.warning{background:#fff6df;border:1px solid #eed99e;padding:13px 15px;border-radius:10px;color:#5b4a1d;font-size:13px;margin-top:12px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:10px 9px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#e7eff2;color:#203449;font-size:13px}td.num{text-align:center;font-weight:700;white-space:nowrap}td small{display:block;color:var(--muted);font-weight:400;font-size:12px;line-height:1.4;text-align:left;margin-top:5px}.comp{white-space:nowrap;font-weight:700}.editable{width:76px;padding:7px;border:1px solid #687d8d;border-radius:7px;background:#fff;color:#10263d;font-family:inherit;font-size:15px;font-weight:700;line-height:1.2;text-align:center}.editable:focus{outline:2px solid #9fe3da;outline-offset:1px;border-color:#176b87}.context-value{display:inline-block;padding:8px 12px;border:1px solid #b5c4cc;border-radius:7px;background:#f5f8f9;color:#10263d;font-size:16px;font-weight:800}.attrname{min-width:190px;font-weight:700;color:var(--ink)}.score-help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.score-help{padding:13px;background:#f5f8f9;border-left:4px solid #18a598;border-radius:7px;color:#203449}.score-help p{margin:4px 0 0;color:var(--muted);font-size:13px}button{border:0;background:var(--navy);color:white;padding:10px 14px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#e7f1f3;color:var(--navy)}select{padding:8px;border:1px solid #c5d5dc;border-radius:7px;font:inherit}#chart{width:100%;min-height:390px}svg text{font-family:inherit}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{padding:12px;background:#f2f7f8;border-radius:10px}.stat strong{display:block;font-size:18px;color:var(--navy)}.stat span{font-size:11px;color:var(--muted)}.loadings{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.barrow{display:flex;gap:10px;align-items:center;margin:7px 0;font-size:12px}.barlabel{width:150px}.barouter{flex:1;height:12px;background:#edf1f2;border-radius:8px;position:relative}.bar{position:absolute;height:100%;border-radius:8px}.sources li{margin:8px 0;font-size:13px}.sources a{color:#126b86;overflow-wrap:anywhere}.source-ref{color:#126b86;font-weight:700;text-decoration:underline;margin-right:4px}.foot{color:var(--muted);font-size:12px;margin-top:12px}.recommend{border-left:4px solid var(--teal);padding:10px 14px;background:#f0faf8;border-radius:0 10px 10px 0}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}@media(max-width:760px){.grid{grid-template-columns:1fr}.score-help-grid{grid-template-columns:1fr}.full{grid-column:auto}.loadings{grid-template-columns:1fr}header{padding:25px}h1{font-size:28px}.stats{grid-template-columns:1fr}}
+
+@page{size:landscape;margin:12mm}@media print{body{background:#fff!important;color:#152a3c;font-size:9pt;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:none;padding:0}.card,header{box-shadow:none;break-inside:avoid}.card{border:1px solid #cbd7dc;border-radius:8px;padding:14px;margin-bottom:10px}.grid{gap:10px}header{padding:18px 22px;margin-bottom:10px;border-radius:8px}h1{font-size:24pt}h2{font-size:15pt;margin-bottom:8px}p{margin:5px 0}.download-pdf,.controls{display:none!important}.tablewrap{overflow:visible}table{font-size:8pt}th,td{padding:5px 6px}td small{font-size:7pt}.editable{width:auto;min-width:32px;padding:0;border:0;background:transparent;color:#10263d;font-size:9pt}.context-value{padding:0;border:0;background:transparent;font-size:9pt}#chart{min-height:0}svg{max-height:330px}.sources li{font-size:8pt;margin:4px 0}.source-ref,.sources a{color:#126b86}.warning,.recommend,.score-help{break-inside:avoid}.score-help-grid{gap:6px}.foot{font-size:8pt}}
+</style></head><body><main class="wrap"><header><div class="eyebrow">Strategy research · PCA and clustering</div><h1>Competitor Mapping Tool</h1><p>Compare Staples, Office Depot, Amazon, Walmart, and Target using public company information and the supplied Trustpilot review sample. The chart places companies with similar scores near one another. All five competitors appear in each table row. Change a score only when you have evidence, then select “Update map.”</p><div class="controls"><button class="download-pdf" id="downloadPdf" type="button">Download PDF</button><span class="foot">In the print window, choose “Save as PDF.”</span></div></header>
+<section class="grid">
+<div class="card full"><h2>Question and scope</h2><p>Which strategic groups appear when an office-supplies specialist is compared with broad retail alternatives on public footprint, listed services, business purchasing tools, fulfillment options, and a small review sample? Staples and Office Depot are office-supply specialists. Amazon, Walmart, and Target are treated as alternatives for office-supply purchases.</p></div>
+<div class="card full"><h2>Output at a glance</h2><p class="sub">The map and group labels below are the result from the current scores. The first two axes summarize the four scored measures; store footprint is context only.</p><div class="stats" id="stats"></div><div class="legend" id="legend"></div><div id="chart"></div><div id="readout"></div></div>
+<div class="card full"><h2>2. Attribute table and evidence</h2><p class="sub">Each row is an attribute and each company is a column. The score, supporting evidence, and source codes are in each cell. Click a source code to open the source.</p><div class="tablewrap"><table id="dataTable"></table></div><p class="foot">The starting scores below are based on cited company pages and the supplied Trustpilot workbook. Edit a score only when you have evidence for the change, then update the map.</p></div>
+<div class="card full"><h2>Attribute descriptions and scoring rules</h2><div class="score-help-grid"><div class="score-help"><b>Store footprint (context only)</b><p>Reported locations and related facility details. Dates and geographic coverage differ, so these figures do not affect the map.</p></div><div class="score-help"><b>Local services (0–5)</b><p>One point each for printing/copying, tech help, packing/shipping, shredding/recycling, and workspace or furniture services. Zero means not found in the reviewed pages.</p></div><div class="score-help"><b>Business purchasing tools (0–4)</b><p>One point each for tax-exempt buying, invoice or purchase-order payment, multiple users or approval controls, and spending reports.</p></div><div class="score-help"><b>Ways to receive an order (0–4)</b><p>One point each for shipping, store/curbside pickup, same-day delivery, and next-day delivery. This counts documented options, not speed or reliability.</p></div><div class="score-help"><b>Trustpilot sample average</b><p>Add the 60 supplied Trustpilot star ratings for each company and divide by 60. The samples are self-selected and cover different dates.</p></div></div><p class="foot">A zero means we did not find the feature in reviewed sources; it does not prove the company lacks it.</p></div>
+<div class="card full"><h2>3. Method: PCA plus k-means</h2><p><b>Why PCA?</b> The assignment asks the data to choose the axes. PCA finds two combinations of the four scored measures that capture the biggest differences, instead of us picking familiar axes in advance. Scores are standardized first so ratings and checklist counts can be compared.</p><p><b>Why k-means?</b> After PCA places companies on the map, k-means groups companies that land near each other. We compared 2 and 3 groups; the report and starting map use 3 because its silhouette score is slightly higher (0.36 vs. 0.34). The difference is small, so the two-group option remains available as a comparison.</p><p class="sub">PCA creates the map axes; k-means creates the groups. Five companies are too few for a firm conclusion.</p><div class="controls"><label for="kchoice"><b>Try group count</b></label><select id="kchoice"><option value="3" selected>3 groups (matches the report)</option><option value="2">Try 2 groups</option></select><button id="recalc">Update map</button><button class="secondary" id="reset">Restore starting scores</button></div></div>
+<div class="card full"><h2>What the two axes represent</h2><p id="axisIntro"></p><div class="loadings" id="loadings"></div><p class="foot">Longer bars show scores that contribute more to an axis. The signs are oriented so the horizontal axis points toward more services and the vertical axis points toward more order options.</p></div>
+<div class="card full"><h2>Groups found by the data</h2><div id="groups"></div></div>
+<div class="card full"><h2>Surprising group (starting scores)</h2><p>Target is by itself instead of appearing with Walmart. That is somewhat surprising because both are broad retailers. The scores help explain the split: Walmart had 3 of 5 service types, 4 of 4 business purchasing tools, and 3 of 4 delivery options documented; Target had 0 of 5 service types and 0 of 4 business tools found, but 4 of 4 delivery options. A zero means “not found in the pages checked,” not confirmed absence. So this is a surprise in the documented scores, not proof Target has a fundamentally different strategy; uneven source coverage could contribute.</p></div>
+<div class="card full"><h2>Strategic interpretation</h2><div class="recommend"><b>For Staples (assumed focal company):</b> keep Staples’ documented print, technology, shipping, recycling, and workspace services visible, then test which ones customers actually use and value versus broad retailers. Staples and Office Depot both show substantial published service breadth, so the map does not establish a unique Staples advantage over Office Depot. Track service use, repeat purchases, and contribution margin before adding or cutting services. The review star averages do not reveal why customers rated their experiences.</div><p class="foot">The map supports a hypothesis to test. It cannot establish causal drivers of satisfaction or forecast the payoff from an investment.</p></div>
+<div class="card full" id="sources"><h2>Sources and audit trail</h2><ol class="sources" id="sourceList"></ol><p class="foot">Company sources were reviewed Dec. 3, 2026. Company pages are self-reported. Metric coding represents what was publicly listed in the reviewed sources. Trustpilot workbook supplied by the user.</p></div></section></main>
+<script>
+const DATA={
+  "companies": [
+    "Staples",
+    "Office Depot",
+    "Amazon",
+    "Walmart",
+    "Target"
+  ],
+  "attributes": [
+    {
+      "key": "stores",
+      "label": "Store footprint (context only)",
+      "unit": "Reported locations; read the dates and scope below each company.",
+      "useInPCA": false,
+      "values": [
+        900,
+        822,
+        615,
+        4608,
+        2026
+      ],
+      "evidence": [
+        "900+ U.S. stores; company also reports 20+ fulfillment centers",
+        "822 U.S. retail stores, Q3 2025",
+        "615 North America + 8 international physical stores; North America area 24,638 thousand sq ft (leased + owned), Dec. 31, 2025",
+        "4,608 U.S. Walmart units, Oct. 31, 2026. FY26 10-K: 4,611 Walmart U.S. units + 601 Sam’s Club U.S.; Walmart U.S. area 698,708 thousand sq ft and 192 U.S. distribution facilities, Jan. 31, 2026",
+        "2,026 stores, Q3 2026. FY25 10-K: 1,995 stores; 70 supply chain facilities / 72.9 million sq ft; store area 250,518 thousand sq ft, Jan. 31, 2026"
+      ],
+      "notes": "This row is background information only and does not affect the map. Counts come from different dates and may cover different regions. Amazon’s 615 is North America-wide, not U.S.-only. Walmart’s 4,608 is Walmart U.S.; Sam’s Club is reported separately.",
+      "sources": []
+    },
+    {
+      "key": "services",
+      "label": "Local services listed",
+      "unit": "Number found, out of 5 service types.",
+      "values": [
+        5,
+        5,
+        0,
+        3,
+        0
+      ],
+      "evidence": [
+        "Print/copy; tech help; pack/ship; recycling/shredding; workspace services",
+        "Print/copy; tech repair; pack/ship; shredding/recycling; workspace services",
+        "No comparable local specialist services found on reviewed official business pages",
+        "Print; business tech; assembly/installation",
+        "No comparable local specialist services found on reviewed official pages"
+      ],
+      "notes": "One point for each type the reviewed company pages list: printing/copying, tech help, packing/shipping, shredding/recycling, and workspace or furniture services. A zero means we did not find one in the pages checked; it does not prove the service is unavailable.",
+      "sources": []
+    },
+    {
+      "key": "procurement",
+      "label": "Business purchasing tools listed",
+      "unit": "Number found, out of 4 tools.",
+      "values": [
+        4,
+        4,
+        4,
+        4,
+        0
+      ],
+      "evidence": [
+        "Tax-exempt buying; invoice/PO options; multi-user controls and approvals; spend reporting",
+        "Tax exemption; purchase orders/invoice payment; approvals/account controls; reporting/dashboard",
+        "Tax exemption; invoice options; multi-user/approval workflows; purchasing analytics",
+        "Tax exemption; net-30 invoice; multi-user/expense controls; spend analytics (Business+ plan)",
+        "No comparable B2B procurement features identified in reviewed Target official pages"
+      ],
+      "notes": "One point for each: tax-exempt buying, invoice or purchase-order payment, multiple users or approval controls, and spending reports. A zero means we did not find these tools in the pages checked; it does not prove they are unavailable.",
+      "sources": []
+    },
+    {
+      "key": "fulfillment",
+      "label": "Ways to receive an order",
+      "unit": "Number found, out of 4 options.",
+      "values": [
+        4,
+        4,
+        3,
+        3,
+        4
+      ],
+      "evidence": [
+        "Ship-to-address; store pickup; same-day delivery; next-day delivery",
+        "Ship; pickup/curbside; same-day delivery; next-business-day delivery",
+        "Ship-to-address; same-day shipping; one-day shipping; pickup not found in reviewed business sources",
+        "Ship; curbside pickup; express delivery in as fast as one hour; next-day mode not located in reviewed business sources",
+        "Ship; Order Pickup/Drive Up; same-day delivery; next-day delivery"
+      ],
+      "notes": "One point for each option listed: shipping, store or curbside pickup, same-day delivery, and next-day delivery. This counts whether the option was documented, not how fast or reliable it is. Eligibility and coverage can vary.",
+      "sources": []
+    },
+    {
+      "key": "trustpilot",
+      "label": "Average Trustpilot rating in the supplied sample",
+      "unit": "Average stars, from 1 to 5; 60 reviews per company.",
+      "values": [
+        1.883,
+        1.667,
+        1.233,
+        1.717,
+        1.467
+      ],
+      "evidence": [
+        "1.88/5; n=60; Dec 21, 2025 to Oct 06, 2026",
+        "1.67/5; n=60; Dec 21, 2024 to Oct 06, 2026",
+        "1.23/5; n=60; Oct 03, 2026 to Oct 07, 2026",
+        "1.72/5; n=60; Sep 25, 2026 to Oct 07, 2026",
+        "1.47/5; n=60; Aug 19, 2026 to Oct 07, 2026"
+      ],
+      "notes": "The average is the sum of the 60 supplied star ratings divided by 60. These are self-selected reviews, not a representative survey. The dates covered differ by company.",
+      "sources": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "name": "Staples About Us / business features",
+      "url": "https://www.staples.com/sbd/cre/noheader/about_us/index.html",
+      "use": "900+ stores; 98% next-day coverage; business account tools, spend controls and integrations."
+    },
+    {
+      "id": "S2",
+      "name": "Staples business procurement features",
+      "url": "https://www.staples.com/sbd/cre/products/200607/dg23351",
+      "use": "Business buying tools, approvals, spend management, invoice and integration features."
+    },
+    {
+      "id": "S3",
+      "name": "Staples services overview",
+      "url": "https://www.staples.com/sbd/cre/marketing/about_us",
+      "use": "Print and marketing, furniture/design, installation, and managed print services."
+    },
+    {
+      "id": "S4",
+      "name": "Staples pickup and same-day options",
+      "url": "https://www.staples.com/deals/30-minute-store-pick-up-deals/BI1146948",
+      "use": "30-minute store pickup and same-day delivery on eligible items."
+    },
+    {
+      "id": "S5",
+      "name": "Staples tax-exempt account help",
+      "url": "https://www.staples.com/sbd/content/help/yourorder/nontaxable_popup.html",
+      "use": "Tax-exempt customer account registration."
+    },
+    {
+      "id": "S6",
+      "name": "Staples shredding and recycling",
+      "url": "https://www.staples.com/stores/recycling",
+      "use": "Shredding and recycling services."
+    },
+    {
+      "id": "S7",
+      "name": "Staples Business Center services",
+      "url": "https://www.staples.com/sbd/cre/products/copy-and-print/160509/54368",
+      "use": "Print/copy, pack and ship, and shredding services."
+    },
+    {
+      "id": "S8",
+      "name": "Staples technology support services",
+      "url": "https://www.staples.com/tech-services/cat_SC5863",
+      "use": "Device repair and technical support services."
+    },
+    {
+      "id": "O1",
+      "name": "ODP Q3 2025 results",
+      "url": "https://news.theodpcorp.com/news-releases/news-release-details/odp-corporation-announces-third-quarter-2025-results/",
+      "use": "822 U.S. retail locations at Q3 2025; latest count located."
+    },
+    {
+      "id": "O2",
+      "name": "Office Depot delivery options",
+      "url": "https://www.officedepot.com/l/help/delivery",
+      "use": "Shipping, pickup, next-business-day delivery."
+    },
+    {
+      "id": "O3",
+      "name": "Office Depot same-day delivery",
+      "url": "https://www.officedepot.com/l/help/samedaydelivery",
+      "use": "Same-day delivery availability."
+    },
+    {
+      "id": "O4",
+      "name": "Office Depot store services",
+      "url": "https://www.officedepot.com/storelocator/find_OdMenuLink_MainNavigationMenuItemLink",
+      "use": "Print, tech services, packing/shipping, recycling/shredding, workspace services."
+    },
+    {
+      "id": "O5",
+      "name": "Office Depot Business",
+      "url": "https://business.officedepot.com/index.do",
+      "use": "Business categories, business accounts and purchasing services."
+    },
+    {
+      "id": "O6",
+      "name": "Office Depot Store Purchasing Card",
+      "url": "https://business.officedepot.com/l/marketing/storepurchasing",
+      "use": "Tax exemption and purchase-order options for business customers."
+    },
+    {
+      "id": "O7",
+      "name": "Office Depot customized delivery and reporting",
+      "url": "https://business.officedepot.com/l/customized-delivery",
+      "use": "Next-business-day delivery on many items; order history and reporting."
+    },
+    {
+      "id": "O8",
+      "name": "Office Depot Facilities business services",
+      "url": "https://business.officedepot.com/l/prelogin/facilities",
+      "use": "Real-time dashboard, purchase history, approvals and facility services."
+    },
+    {
+      "id": "O9",
+      "name": "Office Depot Business solutions and services",
+      "url": "https://business.officedepot.com/l/solutions-and-services",
+      "use": "Workspace interiors, digital printing, technology, coffee, water and other business services."
+    },
+    {
+      "id": "A1",
+      "name": "Amazon Business Supplies",
+      "url": "https://business.amazon.com/en/supplies",
+      "use": "Business supply categories and fulfillment offer."
+    },
+    {
+      "id": "A2",
+      "name": "Amazon Business managed spend",
+      "url": "https://business.amazon.com/en/learn/managed-spend",
+      "use": "Approvals, purchasing policies, analytics and spend visibility."
+    },
+    {
+      "id": "A3",
+      "name": "Amazon Business learning hub",
+      "url": "https://business.amazon.com/en/learn",
+      "use": "Tax exemption, invoice, multi-user, integrations and account tools."
+    },
+    {
+      "id": "A4",
+      "name": "Amazon Q3 2026 results",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
+      "use": "Q3 2026 results discuss physical-store sales; use 2025 10-K A6 for physical-store footprint."
+    },
+    {
+      "id": "A5",
+      "name": "Amazon Business Delivery",
+      "url": "https://business.amazon.com/en/shipping-delivery",
+      "use": "Eligible business orders can receive Same-Day and One-Day shipping; standard shipping also available."
+    },
+    {
+      "id": "W1",
+      "name": "Walmart U.S. location facts",
+      "url": "https://corporate.walmart.com/about/location-facts/united-states",
+      "use": "Company location facts reported 4,608 U.S. Walmart units as of Oct. 31, 2026; later official count retained as reference, while W5 provides fiscal 2026 10-K footprint detail."
+    },
+    {
+      "id": "W2",
+      "name": "Walmart Business overview",
+      "url": "https://business.walmart.com/cp/about-walmart-business/6136230",
+      "use": "Multi-user accounts, expense tools, net-30 terms, pickup, delivery and business services."
+    },
+    {
+      "id": "W3",
+      "name": "Walmart Business office supplies",
+      "url": "https://business.walmart.com/cp/office-supplies/4373420",
+      "use": "Office product categories and business assortment."
+    },
+    {
+      "id": "W4",
+      "name": "Walmart Business enterprise plans",
+      "url": "https://business.walmart.com/cp/enterprise-plans/2069042",
+      "use": "Multi-user groups, tax exemption and spend analytics."
+    },
+    {
+      "id": "T1",
+      "name": "Target pickup and delivery",
+      "url": "https://corporate.target.com/about/products-services/pickup-delivery",
+      "use": "Order Pickup, Drive Up, same-day delivery and ship-to-home; same-day coverage."
+    },
+    {
+      "id": "T2",
+      "name": "Target office supplies",
+      "url": "https://www.target.com/c/office-supplies/target/-/N-ffo76Z5xwjl",
+      "use": "Office supplies assortment."
+    },
+    {
+      "id": "T3",
+      "name": "Target Q3 2026 store count",
+      "url": "https://corporate.target.com/getmedia/b46714cd-4fd6-4deb-9a9b-6c8baf3eaead/Number-of-Stores-by-Square-Footage-Q3-2026.pdf",
+      "use": "Q3 2026 company count reports 2,026 stores; T5 provides fiscal 2025 10-K store and supply-chain footprint detail."
+    },
+    {
+      "id": "T4",
+      "name": "Target next-day delivery",
+      "url": "https://corporate.target.com/press/fact-sheet/2025/09/next-day-delivery",
+      "use": "Target next-day delivery alongside its other fulfillment modes."
+    },
+    {
+      "id": "R1",
+      "name": "User-provided Trustpilot review workbook",
+      "url": "",
+      "use": "60 review ratings per company; date windows shown in table."
+    },
+    {
+      "id": "A6",
+      "name": "Amazon 2025 Form 10-K, Item 2: Properties",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "use": "As of Dec. 31, 2025: 615 North America and 8 international physical stores; North America physical-store area is 23,932 thousand leased plus 706 thousand owned square feet."
+    },
+    {
+      "id": "W5",
+      "name": "Walmart fiscal 2026 Form 10-K, Item 2: Properties",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "use": "As of Jan. 31, 2026: 4,611 Walmart U.S. units, 601 Sam’s Club U.S. units, 698,708 thousand square feet for Walmart U.S., and 192 U.S. distribution facilities."
+    },
+    {
+      "id": "T5",
+      "name": "Target fiscal 2025 Form 10-K, Item 2: Properties",
+      "url": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/tgt-20260131.htm",
+      "use": "As of Jan. 31, 2026: 1,995 stores and 70 supply chain facilities totaling 72.9 million square feet; Target store area is 250,518 thousand square feet."
+    }
+  ],
+  "sourceMap": {
+    "Staples": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7",
+      "S8",
+      "R1"
+    ],
+    "Office Depot": [
+      "O1",
+      "O2",
+      "O3",
+      "O4",
+      "O5",
+      "O6",
+      "O7",
+      "O8",
+      "O9",
+      "R1"
+    ],
+    "Amazon": [
+      "A1",
+      "A2",
+      "A3",
+      "R1",
+      "A6"
+    ],
+    "Walmart": [
+      "W1",
+      "W2",
+      "W3",
+      "R1",
+      "W5"
+    ],
+    "Target": [
+      "T1",
+      "T2",
+      "T3",
+      "R1",
+      "T5"
+    ]
+  },
+  "reviews": {
+    "Staples": {
+      "n": 60,
+      "mean": 1.883,
+      "from": "Dec 21, 2025",
+      "to": "Oct 06, 2026"
+    },
+    "Office Depot": {
+      "n": 60,
+      "mean": 1.667,
+      "from": "Dec 21, 2024",
+      "to": "Oct 06, 2026"
+    },
+    "Amazon": {
+      "n": 60,
+      "mean": 1.233,
+      "from": "Oct 03, 2026",
+      "to": "Oct 07, 2026"
+    },
+    "Walmart": {
+      "n": 60,
+      "mean": 1.717,
+      "from": "Sep 25, 2026",
+      "to": "Oct 07, 2026"
+    },
+    "Target": {
+      "n": 60,
+      "mean": 1.467,
+      "from": "Aug 19, 2026",
+      "to": "Oct 07, 2026"
+    }
+  },
+  "rowSources": {
+    "stores": {
+      "Staples": [
+        "S1"
+      ],
+      "Office Depot": [
+        "O1"
+      ],
+      "Amazon": [
+        "A6"
+      ],
+      "Walmart": [
+        "W1",
+        "W5"
+      ],
+      "Target": [
+        "T3",
+        "T5"
+      ]
+    },
+    "services": {
+      "Staples": [
+        "S3",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "Office Depot": [
+        "O4",
+        "O9"
+      ],
+      "Amazon": [
+        "A1"
+      ],
+      "Walmart": [
+        "W2"
+      ],
+      "Target": [
+        "T2"
+      ]
+    },
+    "procurement": {
+      "Staples": [
+        "S2",
+        "S5"
+      ],
+      "Office Depot": [
+        "O6",
+        "O7",
+        "O8"
+      ],
+      "Amazon": [
+        "A2",
+        "A3"
+      ],
+      "Walmart": [
+        "W2",
+        "W4"
+      ],
+      "Target": [
+        "T2"
+      ]
+    },
+    "fulfillment": {
+      "Staples": [
+        "S1",
+        "S4"
+      ],
+      "Office Depot": [
+        "O2",
+        "O3",
+        "O4",
+        "O7"
+      ],
+      "Amazon": [
+        "A5"
+      ],
+      "Walmart": [
+        "W2"
+      ],
+      "Target": [
+        "T1",
+        "T4"
+      ]
+    },
+    "trustpilot": {
+      "Staples": [
+        "R1"
+      ],
+      "Office Depot": [
+        "R1"
+      ],
+      "Amazon": [
+        "R1"
+      ],
+      "Walmart": [
+        "R1"
+      ],
+      "Target": [
+        "R1"
+      ]
+    }
+  },
+  "coords": [
+    [
+      1.900544333523308,
+      0.2864937161167797
+    ],
+    [
+      1.3101787850455509,
+      0.18474718134320436
+    ],
+    [
+      -1.945082374519881,
+      -1.2992223890809034
+    ],
+    [
+      0.2497084432663282,
+      -1.1665111097891623
+    ],
+    [
+      -1.515349187315306,
+      1.994492601410082
+    ]
+  ],
+  "variance": [
+    0.5735310061137273,
+    0.35714689465094246
+  ],
+  "loadings": [
+    [
+      1.104946927561646,
+      0.55927999439356,
+      0.5109006271911929,
+      1.0358251565044643
+    ],
+    [
+      -0.095276864953595,
+      -0.9328332240310448,
+      0.9416122110547265,
+      0.1408737462971778
+    ]
+  ],
+  "axisNames": [
+    "specialist services documented and trustpilot sample rating",
+    "fulfillment modes documented and b2b capabilities documented"
+  ],
+  "clusters": [
+    1,
+    1,
+    0,
+    0,
+    2
+  ],
+  "clusterK": 3,
+  "silhouette": 0.3628084618345495,
+  "clusterCandidates": [
+    {
+      "k": 2,
+      "silhouette": 0.34320465355871804,
+      "labels": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "k": 3,
+      "silhouette": 0.3628084618345495,
+      "labels": [
+        1,
+        1,
+        0,
+        0,
+        2
+      ]
+    }
+  ],
+  "matrix": [
+    [
+      5.0,
+      4.0,
+      4.0,
+      1.883
+    ],
+    [
+      5.0,
+      4.0,
+      4.0,
+      1.667
+    ],
+    [
+      0.0,
+      4.0,
+      3.0,
+      1.233
+    ],
+    [
+      3.0,
+      4.0,
+      3.0,
+      1.717
+    ],
+    [
+      0.0,
+      0.0,
+      4.0,
+      1.467
+    ]
+  ],
+  "zmatrix": [
+    [
+      1.0690449676496974,
+      0.4999999999999999,
+      0.8164965809277259,
+      1.2940254291569548
+    ],
+    [
+      1.0690449676496974,
+      0.4999999999999999,
+      0.8164965809277259,
+      0.3288683411117119
+    ],
+    [
+      -1.1581320482871724,
+      0.4999999999999999,
+      -1.2247448713915894,
+      -1.6103824746828965
+    ],
+    [
+      0.17817416127494953,
+      0.4999999999999999,
+      -1.2247448713915894,
+      0.5522843337147777
+    ],
+    [
+      -1.1581320482871724,
+      -2.0,
+      0.8164965809277259,
+      -0.5647956293005499
+    ]
+  ],
+  "pcaAttributes": [
+    "services",
+    "procurement",
+    "fulfillment",
+    "trustpilot"
+  ],
+  "dataDate": "Research accessed Dec. 3, 2026"
+}
+;
+const originals=JSON.parse(JSON.stringify(DATA));
+const colors=['#176b87','#ef9b36','#7359a5','#18a598','#c45159'];
+function sourceRefs(ids){return ids.map(id=>`<a class="source-ref" href="#src-${id}">${id}</a>`).join(", ")}
+function makeTable(){let h='<thead><tr><th>Attribute</th>'+DATA.companies.map(x=>`<th class="comp">${x}</th>`).join('')+'</tr></thead><tbody>';for(let a=0;a<DATA.attributes.length;a++){let x=DATA.attributes[a];h+=`<tr><td class="attrname">${x.label}</td>`;for(let i=0;i<5;i++){let v=x.values[i],c=DATA.companies[i],ids=DATA.rowSources[x.key][c];let score=x.useInPCA===false?`<strong class="context-value">${v===null?'Not found':v}</strong>`:`<input class="editable" type="number" step="any" data-a="${a}" data-c="${i}" value="${v===null?'':v}" ${v===null?'placeholder="Not found"':''} aria-label="${c}, ${x.label}">`;h+=`<td class="num">${score}<small>${x.evidence[i]}<br><b>Source:</b> ${sourceRefs(ids)}</small></td>`}h+='</tr>'}document.getElementById('dataTable').innerHTML=h;document.querySelectorAll('.editable').forEach(e=>e.addEventListener('change',()=>{let a=+e.dataset.a,c=+e.dataset.c,v=e.value.trim();DATA.attributes[a].values[c]=v===''?null:Number(v)}))}
+function mat(){let attrs=DATA.attributes.filter(a=>a.useInPCA!==false);if(attrs.some(a=>a.values.some(v=>v===null||!Number.isFinite(Number(v)))))throw new Error('PCA needs a numeric value for every company on each included attribute. No values are imputed.');let vals=attrs.map(a=>a.values.slice()),n=5,p=vals.length;return Array.from({length:n},(_,i)=>Array.from({length:p},(_,j)=>Number(vals[j][i])))}
+function standard(X){let n=X.length,p=X[0].length,means=[],sd=[];for(let j=0;j<p;j++){let m=X.reduce((s,r)=>s+r[j],0)/n;means.push(m);sd.push(Math.sqrt(X.reduce((s,r)=>s+(r[j]-m)**2,0)/(n-1))||1)}return X.map(r=>r.map((v,j)=>(v-means[j])/sd[j]))}
+function jacobi(A){let n=A.length,V=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i===j)));A=A.map(r=>r.slice());for(let it=0;it<100*n*n;it++){let p=0,q=1,max=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(A[i][j])>max){max=Math.abs(A[i][j]);p=i;q=j}if(max<1e-10)break;let phi=.5*Math.atan2(2*A[p][q],A[q][q]-A[p][p]),c=Math.cos(phi),s=Math.sin(phi);for(let k=0;k<n;k++){let ap=A[k][p],aq=A[k][q];A[k][p]=c*ap-s*aq;A[k][q]=s*ap+c*aq}for(let k=0;k<n;k++){let ap=A[p][k],aq=A[q][k];A[p][k]=c*ap-s*aq;A[q][k]=s*ap+c*aq}for(let k=0;k<n;k++){let vp=V[k][p],vq=V[k][q];V[k][p]=c*vp-s*vq;V[k][q]=s*vp+c*vq}}let eig=Array.from({length:n},(_,i)=>({v:A[i][i],vec:V.map(r=>r[i])})).sort((a,b)=>b.v-a.v);return eig}
+function pca(Z){let n=Z.length,p=Z[0].length,C=Array.from({length:p},(_,i)=>Array.from({length:p},(_,j)=>Z.reduce((s,r)=>s+r[i]*r[j],0)/(n-1))),e=jacobi(C),total=e.reduce((s,x)=>s+x.v,0);let vals=e.slice(0,2).map(x=>x.v);let comp=e.slice(0,2).map(x=>x.vec);const anchors=[0,2];comp=comp.map((v,k)=>v[anchors[k]]<0?v.map(x=>-x):v);let scores=Z.map(r=>comp.map(v=>r.reduce((s,x,j)=>s+x*v[j],0)));let load=comp.map((v,k)=>v.map((x,j)=>x*Math.sqrt(vals[k])));return{scores,load,variance:vals.map(v=>v/total)}}
+function dist(a,b){return Math.sqrt(a.reduce((s,x,i)=>s+(x-b[i])**2,0))}
+function kmeans(X,k){let best=null;for(let seed=0;seed<30;seed++){let centers=[X[seed%X.length].slice()];while(centers.length<k){let d=X.map(x=>Math.min(...centers.map(c=>dist(x,c))));let ix=d.indexOf(Math.max(...d));centers.push(X[ix].slice())}let labels=Array(X.length).fill(0);for(let t=0;t<100;t++){let change=false;X.forEach((x,i)=>{let l=centers.map(c=>dist(x,c)).indexOf(Math.min(...centers.map(c=>dist(x,c))));if(l!==labels[i])change=true;labels[i]=l});centers=centers.map((_,c)=>{let pts=X.filter((x,i)=>labels[i]===c);return pts.length?pts[0].map((_,j)=>pts.reduce((s,x)=>s+x[j],0)/pts.length):centers[c]});if(!change)break}let sse=X.reduce((s,x,i)=>s+dist(x,centers[labels[i]])**2,0);if(!best||sse<best.sse)best={labels,centers,sse}}return best}
+function silhouette(X,labels){let n=X.length,sum=0;for(let i=0;i<n;i++){let same=X.filter((_,j)=>labels[j]===labels[i]&&j!==i);if(!same.length)return 0;let a=same.reduce((s,x)=>s+dist(X[i],x),0)/same.length;let other=[...new Set(labels.filter(x=>x!==labels[i]))];let b=Math.min(...other.map(c=>{let p=X.filter((_,j)=>labels[j]===c);return p.reduce((s,x)=>s+dist(X[i],x),0)/p.length}));sum+=(b-a)/Math.max(a,b,1e-9)}return sum/n}
+function analyze(){let Z=standard(mat()),P=pca(Z),best=null,choice=document.getElementById('kchoice').value;for(let k of (choice==='auto'?[2,3]:[+choice])){let km=kmeans(P.scores,k),sil=silhouette(P.scores,km.labels);if(!best||sil>best.sil)best={...km,k,sil}}if(best.k===3){let members={};best.labels.forEach((x,i)=>(members[x]??=[]).push(DATA.companies[i]));let order=Object.entries(members).sort((a,b)=>{const rank=g=>g.includes('Amazon')?0:g.includes('Staples')?1:2;return rank(a[1])-rank(b[1])}).map(([k])=>Number(k));let remap=new Map(order.map((x,i)=>[x,i]));best.labels=best.labels.map(x=>remap.get(x))}return{...P,...best}}
+function axisCaption(load,axis){const names=["services","business tools","delivery options","review average"];const ranked=load.map((v,i)=>({v,name:names[i]}));const pos=ranked.filter(x=>x.v>0).sort((a,b)=>b.v-a.v);const neg=ranked.filter(x=>x.v<0).sort((a,b)=>a.v-b.v);if(axis===0){const main=pos.slice(0,2).map(x=>x.name==="review average"?"higher review average":`more ${x.name}`);return `${main.join(" + ")} →`;}const up=pos[0]?.name||"scores";const down=neg[0]?.name;return down?`More ${up} ↑ / more ${down} ↓`:`More ${up} ↑`;}function chart(R){let w=900,h=420,pad={l:82,r:30,t:26,b:78},xs=R.scores.map(x=>x[0]),ys=R.scores.map(x=>x[1]),xmin=Math.min(...xs)-.6,xmax=Math.max(...xs)+.6,ymin=Math.min(...ys)-.6,ymax=Math.max(...ys)+.6,sx=x=>pad.l+(x-xmin)/(xmax-xmin)*(w-pad.l-pad.r),sy=y=>h-pad.b-(y-ymin)/(ymax-ymin)*(h-pad.t-pad.b);let svg=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="PCA map">`;for(let q=0;q<=4;q++){let yy=pad.t+q*(h-pad.t-pad.b)/4,xx=pad.l+q*(w-pad.l-pad.r)/4,xv=xmin+q*(xmax-xmin)/4,yv=ymax-q*(ymax-ymin)/4;svg+=`<text x="${xx}" y="${h-pad.b+22}" text-anchor="middle" fill="#425a6b" font-size="12">${xv.toFixed(1)}</text><text x="${pad.l-10}" y="${yy+4}" text-anchor="end" fill="#425a6b" font-size="12">${yv.toFixed(1)}</text>`}svg+=`<text x="${(w+pad.l-pad.r)/2}" y="${h-14}" text-anchor="middle" fill="#425a6b" font-size="12">${axisCaption(R.load[0],0)} (PC1) · ${(R.variance[0]*100).toFixed(1)}%</text><text x="18" y="${h/2}" transform="rotate(-90 18 ${h/2})" text-anchor="middle" fill="#425a6b" font-size="12">${axisCaption(R.load[1],1)} (PC2) · ${(R.variance[1]*100).toFixed(1)}%</text>`;R.scores.forEach((p,i)=>{let x=sx(p[0]),y=sy(p[1]),name=DATA.companies[i],dx=name==='Office Depot'?-12:14,dy=name==='Office Depot'?12:-10,anchor=name==='Office Depot'?'end':'start';svg+=`<circle cx="${x}" cy="${y}" r="10" fill="${colors[R.labels[i]%colors.length]}" stroke="white" stroke-width="3"/><text x="${x+dx}" y="${y+dy}" text-anchor="${anchor}" fill="#203449" font-size="13" font-weight="700">${name}</text>`});svg+='</svg>';document.getElementById('chart').innerHTML=svg;let u=[...new Set(R.labels)];document.getElementById('legend').innerHTML=u.map(l=>`<span><i class="dot" style="background:${colors[l%colors.length]}"></i>Group ${l+1}</span>`).join('');let pcs=R.variance.map(v=>(v*100).toFixed(1));document.getElementById('stats').innerHTML=`<div class="stat"><strong>${pcs[0]}%</strong><span>Axis 1 explains this share of the differences</span></div><div class="stat"><strong>${pcs[1]}%</strong><span>Axis 2 explains this share of the differences</span></div><div class="stat"><strong>${(R.sil).toFixed(2)}</strong><span>Group separation for ${R.k} groups; closer to 1 is clearer</span></div>`;document.getElementById('readout').innerHTML=`<p class="sub">The two map axes together capture ${(R.variance.reduce((a,b)=>a+b,0)*100).toFixed(1)}% of the differences in these scores. K-means selected <b>k=${R.k}</b> (silhouette ${R.sil.toFixed(2)}). This score ranges from -1 to 1; a higher score means the groups are more distinct.</p>`;groups(R);loadings(R)}
+function groups(R){let map={};R.labels.forEach((x,i)=>(map[x]??=[]).push(DATA.companies[i]));let entries=Object.entries(map);if(R.k===3){entries.sort((a,b)=>{const rank=g=>g.includes('Amazon')?0:g.includes('Staples')?1:2;return rank(a[1])-rank(b[1])})}let txt=entries.map(([,members],i)=>`<p><b>Group ${i+1}:</b> ${members.join(', ')}</p>`).join('');let mode=R.k===3?'This three-group starting result matches the report.':'This two-group comparison is an alternate view; the report uses three groups.';document.getElementById('groups').innerHTML=txt+`<p class="foot">${mode} The report selected three groups because its silhouette score (0.36) was slightly higher than the two-group score (0.34). The difference is small. With five companies, treat the groups as exploratory.</p>`}
+function loadings(R){let names=DATA.attributes.filter(a=>a.useInPCA!==false).map(a=>a.label);document.getElementById('axisIntro').innerHTML=`<b>Axis 1</b> captures ${(R.variance[0]*100).toFixed(1)}% of the differences; <b>Axis 2</b> captures ${(R.variance[1]*100).toFixed(1)}%. Positive directions are anchored so more listed services points right and more order options points up. If you edit scores, the label updates to reflect the new loadings.`;document.getElementById('loadings').innerHTML=R.load.map((arr,k)=>`<div><h3>Axis ${k+1} (PC${k+1}; ${(R.variance[k]*100).toFixed(1)}%)</h3>${arr.map((v,i)=>`<div class="barrow"><span class="barlabel">${names[i]}</span><span class="barouter"><i class="bar" style="left:${v<0?50-Math.abs(v)*50:50}%;width:${Math.abs(v)*50}%;background:${v<0?'#dc7a58':'#18a598'}"></i></span><b>${v.toFixed(2)}</b></div>`).join('')}</div>`).join('')}
+function sources(){document.getElementById('sourceList').innerHTML=DATA.sources.map(s=>`<li id="src-${s.id}"><b>${s.id} · ${s.name}.</b> ${s.use} ${s.url?`<a href="${s.url}" target="_blank" rel="noopener">Open source</a>`:'User-provided workbook.'}</li>`).join('')}
+makeTable();sources();chart(analyze());document.getElementById('downloadPdf').onclick=()=>window.print();document.getElementById('recalc').onclick=()=>chart(analyze());document.getElementById('kchoice').onchange=()=>chart(analyze());document.getElementById('reset').onclick=()=>{DATA.attributes=JSON.parse(JSON.stringify(originals.attributes));document.getElementById('kchoice').value='3';makeTable();chart(analyze())};
+</script></body></html>
